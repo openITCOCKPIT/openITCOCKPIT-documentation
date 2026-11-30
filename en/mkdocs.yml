@@ -111,7 +111,9 @@ nav:
       - 'Kiosk Mode': 'additional/kiosk-mode.md'
   - 'Agent':
       - 'Overview': 'agent/overview.md'
+      - 'Checks': 'agent/checks.md'
       - 'Define custom checks': 'agent/define-customchecks.md'
+      - 'Drop-in directories': 'agent/drop-in-directories.md'
       - 'Determining the host status': 'agent/hoststatus.md'
       - 'Debugging': 'agent/debugging.md'
       - 'Build binary': 'agent/build-binary.md'

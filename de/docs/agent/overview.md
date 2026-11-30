@@ -15,6 +15,9 @@ Um eigene Prüfungen oder die Ausführung vorhandener Nagios-Plugins zu ermögli
 Mit dieser Methode können vorgefertigte Naemon-, Nagios-, Shinken-, Icinga 1- und Sensu-Plugins einfach in den openITCOCKPIT Monitoring Agent integriert werden.
 
 Der openITCOCKPIT Monitoring Agent ist verfügbar und getestet für Windows (32 und 64 Bit), macOS (Intel und Apple Silicon) sowie die gängigen Linux-Distributionen wie Debian, Ubuntu, Red Hat Linux, CentOS, SLES und openSUSE (amd64 und arm64).
+Der Agent ist auch für FreeBSD und IBM AIX 7.3 verfügbar.
+
+Alle Checks des Agenten und die Betriebssysteme, auf denen sie verfügbar sind, finden Sie auf der Seite [Checks](checks.md).
 
 Bitte besuchen Sie die [Release-Seite](https://github.com/openITCOCKPIT/openitcockpit-agent-go/releases), um die neueste oder ältere Versionen herunterzuladen.
 
