@@ -16,6 +16,9 @@ Using this method, pre existing Naemon, Nagios, Shinken, Icinga 1 and Sensu plug
 
 The openITCOCKPIT Monitoring Agent is available and tested for Windows (32 and 64 bit), macOS (Intel and Apple Silicon) and the common Linux
  distributions such as Debian, Ubuntu, Red Hat Linux, CentOS, SLES and openSUSE (amd64 and arm64).
+The agent is also available for FreeBSD and IBM AIX 7.3.
+
+All checks of the agent and the operating systems they are available on are listed on the page [Checks](checks.md).
 
 Please visit the [release page](https://github.com/openITCOCKPIT/openitcockpit-agent-go/releases) to download the latest or older versions.
 

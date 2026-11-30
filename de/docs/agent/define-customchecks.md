@@ -25,5 +25,8 @@ customchecks = /etc/openitcockpit-agent/customchecks.ini
 ## Benutzerdefinierte Checks definieren
 Die [Standard-customchecks.ini](https://github.com/openITCOCKPIT/openitcockpit-agent-go/blob/main/example/customchecks_example.ini) bietet eine große Vielfalt an Beispielen, wie benutzerdefinierte Checks unter Linux, macOS und Windows definiert werden können. Sie deckt Bash-Skripte, Powershell-Skripte und Binärdateien ab.
 
+## Drop-in-Verzeichnis customchecks.d
+Seit Version 3.8.0 können benutzerdefinierte Checks auch in Dateien des Verzeichnisses `customchecks.d` neben der `customchecks.ini` definiert werden, z. B. um einzelne Checks mit Ansible oder Puppet zu verteilen. Siehe [Drop-in-Verzeichnisse](drop-in-directories.md).
+
 ## Benutzerdefinierte Checks zur Überwachung hinzufügen
 Öffnen Sie die openITCOCKPIT-Weboberfläche und navigieren Sie zu `openITCOCKPIT Agent -> Agents Overview -> Pull / Push` und wählen Sie `Edit` aus dem Dropdown-Menü. Befolgen Sie die Anweisungen und wählen Sie alle benutzerdefinierten Checks im Schritt `Create services` aus.
