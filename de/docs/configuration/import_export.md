@@ -12,6 +12,8 @@ Wechsele zu `Verwaltung -> Objektimport -> Export / Import`
 
 Zunächst werden alle Elemente ausgewählt, die exportiert werden sollen. Wie bereits erwähnt, erkennt das Modul Abhängigkeiten zu anderen Elementen und Abhängigkeiten müssen nicht beachtet werden. Wenn zum Beispiel ein Servicetemplate exportiert wird, werden automatisch die Kommandos, Kontakte etc. mit übernommen.
 
+**Hinweis:** Es können nur Objekte exportiert werden, welche direkt dem Root-Container zugeordnet sind.
+
 ![Screenshot: Export der Configuration Items](/images/import_export/export_items.png)
 
 Mit einem Klick auf __*Export configuration items*__, wird eine .json-Datei erzeugt, die für den Import auf einem anderen System verwendet werden kann.

@@ -12,6 +12,8 @@ Navigate to `Administration -> Object Import -> Export / Import`
 
 First, select all items that should be exported. As already mentioned, the module also recognises dependencies to other items. For example, if you export a service template  you don't have to worry about which command is used or which contacts are needed, the import/export module takes care of everything.
 
+**Hint:** Only objects that are directly assigned to the root container can be exported.
+
 ![Screenshot: Exporting configuration items](/images/import_export/export_items.png)
 
 Clicking on __*Export configuration items*__ generates a .json file that is ready to use for the import on a different system.
