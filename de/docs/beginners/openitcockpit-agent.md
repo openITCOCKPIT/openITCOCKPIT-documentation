@@ -170,3 +170,8 @@ Für weitere Informationen können Sie die Dokumentation
 nutzen [https://github.com/openITCOCKPIT/openitcockpit-agent-go/wiki/Determining-the-host-status](https://github.com/openITCOCKPIT/openitcockpit-agent-go/wiki/Determining-the-host-status)
 
 ![agent push host status](/images/agent-push-host-status.png)
+
+## Software Inventory
+
+Der openITCOCKPIT Monitoring Agent kann Software-Inventarinformationen vom Zielsystem sammeln. Dies umfasst installierte Pakete, Versionen und andere Details.
+Bitte sehen Sie die [Software Inventory Dokumentation](../../monitoring/software-inventory) für weitere Informationen.
