@@ -53,31 +53,40 @@ If you are running a different PHP version, stop the corresponding `phpX.Y-fpm.s
 ---
 
 ## Remove legacy systemd units
-openITCOCKPIT 5.9 replaces Statusengine 3 by Statusengine 4. The cleanup service now starts
-`/opt/openitc/statusengine4/worker/bin/db_cleanup`, older installations used
-`/opt/openitc/statusengine3/worker/bin/Console.php`.
+openITCOCKPIT 5.9 replaces Statusengine 3 by Statusengine 4. Statusengine 3 shipped
+`statusengine_cleanup.service` and `statusengine_cleanup.timer`; Statusengine 4 ships **no cleanup
+unit at all**. The only Statusengine unit left is `statusengine.service`, which runs the worker.
 
-Units below `/etc/systemd/system` take precedence over the units shipped in `/usr/lib/systemd/system`.
-A leftover unit from Statusengine 3 shadows the new unit and the service fails with `status=203/EXEC`.
+Data retention is no longer a separate timer. Since 5.9 it is the openITCOCKPIT cronjob
+`DatabaseCleanup`, which runs once a day via `oitc_cronjobs.timer` and drops the partitions of the
+`statusengine_*` history tables that are older than the retention configured under
+*System settings → Archive*.
 
-Check which unit is currently used:
+A leftover unit from Statusengine 3 below `/etc/systemd/system` therefore does not shadow a new unit.
+It just fails with `status=203/EXEC`, because `/opt/openitc/statusengine3/worker/bin/Console.php` no
+longer exists. That is harmless, but it shows up in `systemctl --failed`. Check for it:
 
 ```bash
-systemctl cat statusengine_cleanup.service statusengine_cleanup.timer
-ls -l /etc/systemd/system/statusengine_cleanup.*
+systemctl list-unit-files 'statusengine*'
+ls -l /etc/systemd/system/statusengine_cleanup.* 2>/dev/null
 ```
 
-If a unit below `/etc/systemd/system` exists, disable it, move it out of the way and enable it again:
+If such a unit exists, disable it and move it out of the way. Do not enable it again - there is no
+replacement unit:
 
 ```bash
-systemctl disable statusengine_cleanup.timer
+systemctl disable --now statusengine_cleanup.timer statusengine_cleanup.service 2>/dev/null
 mkdir -p /root/backup_units
 mv /etc/systemd/system/statusengine_cleanup.* /root/backup_units/
 systemctl daemon-reload
-systemctl enable --now statusengine_cleanup.timer
+systemctl reset-failed statusengine_cleanup.service statusengine_cleanup.timer 2>/dev/null
 ```
 
-After this step both units must be loaded from `/usr/lib/systemd/system`.
+After this step `statusengine.service` from `/usr/lib/systemd/system` is the only Statusengine unit
+left. Do not recreate the cleanup unit by hand: the binary
+`/opt/openitc/statusengine4/worker/bin/db_cleanup` is still shipped, but openITCOCKPIT does not
+schedule it, its `age_*` settings default to `0` (never delete) and next to `DatabaseCleanup` it
+would delete the same data twice.
 
 ---
 
@@ -189,8 +198,11 @@ After the reboot, check that the upgrade was completed successfully:
 grep PRETTY_NAME /etc/os-release
 systemctl --failed
 systemctl status php8.3-fpm.service
-systemctl status statusengine_cleanup.timer
+systemctl status statusengine.service
+systemctl status oitc_cronjobs.timer
 ```
 
-`systemctl --failed` must not list any unit, and the cleanup timer must be loaded from
-`/usr/lib/systemd/system/statusengine_cleanup.timer`.
+`systemctl --failed` must not list any unit. `statusengine.service` (the Statusengine 4 worker) and
+`oitc_cronjobs.timer` (which runs the `DatabaseCleanup` retention job) must be active. A
+`statusengine_cleanup.*` unit does not exist any more - `systemctl list-unit-files 'statusengine*'`
+lists only `statusengine.service`.
